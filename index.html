@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free ATS Score Check | Resumes ATS</title>
+<meta name="description" content="Run a free browser-only resume text check. Get a readability estimate, section feedback, and optional job keyword matching.">
+<link rel="stylesheet" href="style.css">
+<script src="score.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap bar"><a href="https://resumesats.com/" class="wordmark"><span>R</span> Resumes ATS</a><a href="#method">How scoring works</a></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">A FREE RESUME TEXT CHECK</div><h1>Free ATS Score Check</h1><p>See what your resume looks like as plain text. Check the basics and compare it with skills taken from a real job posting.</p><p class="privacy">No upload or account. Your entries are checked in this browser.</p></section>
+<div class="grid">
+<section class="card" aria-labelledby="input-title"><h2 id="input-title">Check your resume</h2>
+<form id="check">
+<label for="resume">Resume text</label><p id="resume-hint" class="hint">Copy text from the file you plan to submit. You can remove names, phone numbers and emails for privacy; removing contact details can affect the contact check.</p>
+<textarea id="resume" name="resume" rows="11" maxlength="25000" aria-describedby="resume-hint" placeholder="Paste your resume text here…" required></textarea>
+<label for="keywords">Job skills to check <span>Optional</span></label><p id="keyword-hint" class="hint">Paste up to 20 skills or short phrases, separated by commas. Only add terms you want to check, not the full job description.</p>
+<textarea id="keywords" rows="3" maxlength="1500" aria-describedby="keyword-hint" placeholder="Excel, project scheduling, Power BI"></textarea>
+<div class="actions"><button type="submit">Get my score</button><button type="button" class="secondary" id="demo">Try an example</button><button type="button" class="quiet" id="clear">Clear</button></div><p id="err" class="error" role="alert" hidden></p>
+</form></section>
+<section class="card result" aria-labelledby="results-title"><h2 id="results-title">Your results</h2><div id="empty"><p>See your score, what the check found, and what to fix first.</p><p class="hint">Use the score as a formatting checklist, not as a pass or fail decision.</p></div>
+<div id="results" hidden><p id="announce" class="sr" role="status"></p><div class="scoreline"><strong id="score-value"></strong><span> / 100<br><span class="hint">Text readiness estimate</span></span></div><ul id="points"></ul><div id="kw-results" hidden><h3>Optional job keyword check</h3><p id="kw-summary"></p><p id="kw-found"></p><p id="kw-missing"></p><p class="hint">Exact words and phrases only. Add a missing term only if it honestly describes your experience.</p></div></div></section>
+</div>
+<section id="method" class="method"><h2>What the score can tell you</h2><p>The 100 points cover recognizable section headings (30), contact and date patterns (20), scannable bullets (25), and plain-text readability (25). Job keyword matches are separate, so adding more terms won’t raise the formatting score.</p><p>This tool does not open PDF or DOCX files or simulate an employer’s ATS. It cannot detect every layout problem or predict recruiter decisions. Follow the employer’s upload instructions and check the application preview whenever it is available.</p><div class="resources"><a href="https://resumesats.com/ats-resume-format-guide/">ATS resume formatting guide</a><a href="https://resumesats.com/ats-resume-examples/">Resume examples by role</a><a href="https://resumesats.com/free-ats-resume-checker/">Check a PDF or DOCX on Resumes ATS</a></div></section>
+</main><footer class="wrap">A free tool from <a href="https://resumesats.com/">Resumes ATS</a>.</footer>
+</body></html>
