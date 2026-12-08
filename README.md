@@ -27,3 +27,5 @@ The optional keyword check does not change the readability score. The app proces
 - `app.js`: sample input, validation, and rendering
 
 See the [ATS resume formatting guide](https://resumesats.com/ats-resume-format-guide/) for related guidance.
+
+Use the [résumé export and reading-order worksheet](docs/reading-order-check.md) to compare an exported file with the original and reproduce common warnings with fictional text.
