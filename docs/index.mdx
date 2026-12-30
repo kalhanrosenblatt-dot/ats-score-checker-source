@@ -1,0 +1,84 @@
+---
+title: Resume text readiness check
+description: A hands-on guide to reading the standalone checker's results, reproducing common formatting warnings, and interpreting keyword matches.
+---
+
+This guide explains the open-source, browser-only resume text checker in this repository. It is intended to help job seekers find formatting and readability issues before submitting an application.
+
+A readiness score is a checklist result, not an employer's applicant tracking system (ATS) score. Neither a high score nor a keyword match guarantees that an application will pass a screening process.
+
+## Quick start
+
+1. Download or clone the [source repository](https://github.com/kalhanrosenblatt-dot/ats-score-checker-source).
+2. Open `index.html` in a browser, or serve its folder with a static file server. No installation, account, key, or build process is required.
+3. Copy resume text from your document. Retain headings, bullets, and line breaks. Remove any personal information you do not need to test.
+4. Paste at least 40 words into the resume text field.
+5. Optionally, enter a short list of skills and phrases from the job description, separated by commas, semicolons, or new lines.
+6. Run the check, then read the individual findings before making changes.
+
+The standalone application processes pasted text in your browser. It does not upload or persist that text, and it cannot open a PDF or Word file directly.
+
+## Try a fictional example
+
+Paste the following sample to see how the results work. It uses invented experience and an example email address, so it is safe to experiment with without exposing your own resume.
+
+```text
+Jordan Example
+jordan@example.com
+
+Experience
+Operations Assistant, Example Company, 2022–2025
+- Maintained weekly team reports and checked incoming data for accuracy.
+- Coordinated inventory updates and documented discrepancies for review.
+- Prepared handover notes that helped colleagues complete routine tasks.
+
+Education
+Business Administration, Example College, 2022
+
+Skills
+Spreadsheet reporting, quality checks, inventory management
+```
+
+For the optional skill list, try `inventory management, spreadsheet reporting, SQL`. The first two phrases appear in the sample; SQL does not. The matching result reports presence or absence, not whether the applicant is qualified.
+
+## Understanding the 100-point breakdown
+
+The scoring rules are implemented in [score.js](https://github.com/kalhanrosenblatt-dot/ats-score-checker-source/blob/main/score.js).
+
+| Category | Maximum | What is checked |
+| --- | ---: | --- |
+| Recognizable sections | 30 | Three groups of headings: experience or projects, education or training, and skills. |
+| Contact and dates | 20 | Presence of an email or common phone pattern, and a recognizable year or date. |
+| Easy-to-scan bullets | 25 | Up to three detected bullets, plus a line-length check. |
+| Plain-text readability | 25 | Broken characters, possible column separators, and whether the text retains enough separate lines. |
+
+The example has all three heading groups, contact and date patterns, at least three recognizable bullets, and no obvious long lines or column separators. It should earn the full readability score with the current scoring rules.
+
+Try changing one detail at a time:
+
+- Rename the Skills heading to an unusual label. The recognizable-sections score may decrease.
+- Remove the three bullet markers while keeping their sentences. The bullet portion should decrease.
+- Replace several normal spaces with tabs. The plain-text readability category can report a possible column-layout problem.
+- Change only the optional keyword list. The readability score should remain unchanged.
+
+## Compare your exported text with the original
+
+A document can look good in a PDF viewer but copy into plain text in a confusing order. Copy the actual exported text into a plain-text editor and read it from beginning to end. In particular:
+
+- Check that your name and contact details have not disappeared.
+- Confirm that dates belong to the correct positions.
+- Confirm that bullet text remains in its original reading order.
+- Look for duplicated headers, scrambled columns, and broken symbols.
+- Check negative results manually: an unusual format can work, and a familiar heading can still contain inaccurate information.
+
+If you correct a formatting issue, export the resume again and test the new copy instead of assuming the change worked.
+
+## Interpret keyword matches honestly
+
+The optional check is case-insensitive, matches complete words or phrases using boundaries, and allows flexible whitespace. It checks up to 20 different terms. Matches are separate from the readability score.
+
+Use missing phrases as prompts to review your actual experience. Include them only when they describe skills or work you can support with evidence. A term appearing in the resume is not proof of skill, and the checker cannot evaluate the substance of your experience.
+
+For a separate web-based option that also accepts resume files, the project publisher provides the [Resumes ATS free checker](https://resumesats.com/free-ats-resume-checker/). This guide's standalone example concerns pasted text only.
+
+*The examples are fictional. This documentation was prepared with AI assistance and describes the publicly available scoring implementation.*
